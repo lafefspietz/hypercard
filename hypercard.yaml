@@ -1,0 +1,24 @@
+card:
+  name: hypercard
+  output_pcb: hypercard.kicad_pcb
+  width_mm: 88.9          # Standard US business card (3.5 in)
+  height_mm: 50.8         # Standard US business card (2.0 in)
+  corner_radius_mm: 3.0   # Optional rounded corners on Edge.Cuts
+  thickness_mm: 0.8       # PCBWay 0.8 mm option
+  solder_mask: black
+  silkscreen: white
+  surface_finish: ENEPIG
+
+qr_codes:
+  - url: "https://doi.org/10.5281/zenodo.25771121"
+    header: "HYPERCARD"
+    position_mm: [ 25.0, 25.4 ]
+    size_mm: 34.0
+    circle_diameter_ratio: 0.84
+    invert_gold: true     # Solid ENEPIG gold square with black mask dots
+
+text_labels:
+  - text: "CIRCUIT BOARD HYPERTEXT"
+    layer: F.Cu           # Exposed ENEPIG gold text (also add to F.Mask)
+    position_mm: [ 65.0, 40.0 ]
+    size_mm: 1.8
