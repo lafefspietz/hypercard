@@ -25,9 +25,11 @@ import zipfile
 import segno
 import yaml
 
+
 def mm(val: float) -> int:
     """Convert millimeters to KiCad internal nanometers."""
     return pcbnew.FromMM(float(val))
+
 
 def add_rounded_rect_edge_cuts(
     board: pcbnew.BOARD,
@@ -36,7 +38,7 @@ def add_rounded_rect_edge_cuts(
     radius_mm: float,
     line_width_mm: float = 0.15,
 ) -> None:
-    """Draw a rounded-rectangle board outline on Edge.Cuts."""
+    """Draw a clean rounded-rectangle board outline on Edge.Cuts."""
     layer = pcbnew.Edge_Cuts
     stroke_w = mm(line_width_mm)
     r = min(radius_mm, width_mm / 2.0, height_mm / 2.0)
@@ -50,14 +52,15 @@ def add_rounded_rect_edge_cuts(
         seg.SetEnd(pcbnew.VECTOR2I(mm(x2), mm(y2)))
         board.Add(seg)
 
-    def make_arc(cx, cy, sx, sy, angle_deg):
+    def make_arc(cx, cy, sx, sy, ex, ey):
+        """Create an arc using center, start, and end points (unambiguous in KiCad 9)."""
         arc = pcbnew.PCB_SHAPE(board)
         arc.SetShape(pcbnew.SHAPE_T_ARC)
         arc.SetLayer(layer)
         arc.SetWidth(stroke_w)
         arc.SetCenter(pcbnew.VECTOR2I(mm(cx), mm(cy)))
         arc.SetStart(pcbnew.VECTOR2I(mm(sx), mm(sy)))
-        arc.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(angle_deg, pcbnew.DEGREES_T))
+        arc.SetEnd(pcbnew.VECTOR2I(mm(ex), mm(ey)))
         board.Add(arc)
 
     if r <= 0:
@@ -67,15 +70,18 @@ def add_rounded_rect_edge_cuts(
         make_line(0, height_mm, 0, 0)
         return
 
+    # 4 straight sides
     make_line(r, 0, width_mm - r, 0)
     make_line(width_mm, r, width_mm, height_mm - r)
     make_line(width_mm - r, height_mm, r, height_mm)
     make_line(0, height_mm - r, 0, r)
 
-    make_arc(width_mm - r, r, width_mm - r, 0, 90)
-    make_arc(width_mm - r, height_mm - r, width_mm, height_mm - r, 90)
-    make_arc(r, height_mm - r, r, height_mm, 90)
-    make_arc(r, r, 0, r, 90)
+    # 4 outward corner arcs (center, start, end)
+    make_arc(width_mm - r, r, width_mm - r, 0, width_mm, r)                       # Top-right
+    make_arc(width_mm - r, height_mm - r, width_mm, height_mm - r, width_mm - r, height_mm)  # Bottom-right
+    make_arc(r, height_mm - r, r, height_mm, 0, height_mm - r)                     # Bottom-left
+    make_arc(r, r, 0, r, r, 0)                                                     # Top-left
+
 
 def circle_points(cx: float, cy: float, radius: float, segments: int = 24) -> list[pcbnew.VECTOR2I]:
     """Return polygon vertices approximating a circle."""
@@ -86,6 +92,7 @@ def circle_points(cx: float, cy: float, radius: float, segments: int = 24) -> li
         py = cy + radius * math.sin(theta)
         pts.append(pcbnew.VECTOR2I(mm(px), mm(py)))
     return pts
+
 
 def add_filled_poly(
     board: pcbnew.BOARD,
@@ -113,6 +120,7 @@ def add_filled_poly(
     shape.SetPolyShape(poly_set)
     board.Add(shape)
 
+
 def add_gold_text(
     board: pcbnew.BOARD,
     text_str: str,
@@ -132,6 +140,7 @@ def add_gold_text(
         txt.SetHorizJustify(horiz_justify)
         txt.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
         board.Add(txt)
+
 
 def add_qr_code(board: pcbnew.BOARD, qr_cfg: dict) -> None:
     """Generate a circular-dot QR code matching the hyperchip aesthetic."""
@@ -181,10 +190,12 @@ def add_qr_code(board: pcbnew.BOARD, qr_cfg: dict) -> None:
         header_y = y0 - header_size * 1.15
         add_gold_text(board, header, cx, header_y, header_size)
 
+
 def configure_board_stackup(board: pcbnew.BOARD, card_cfg: dict) -> None:
     """Set board thickness in KiCad design settings."""
     design_settings = board.GetDesignSettings()
     design_settings.SetBoardThickness(mm(card_cfg.get("thickness_mm", 0.8)))
+
 
 def inject_kicad9_stackup(pcb_path: Path, card_cfg: dict) -> None:
     """Write physical stackup (0.8mm, black mask, white silk, ENEPIG) into .kicad_pcb."""
@@ -246,6 +257,7 @@ def inject_kicad9_stackup(pcb_path: Path, card_cfg: dict) -> None:
         content = content.replace("\t(setup\n", f"\t(setup\n{stackup_sexpr}\n", 1)
     pcb_path.write_text(content, encoding="utf-8")
 
+
 def find_kicad_cli() -> str:
     kicad_cli = shutil.which("kicad-cli")
     if not kicad_cli:
@@ -259,7 +271,40 @@ def find_kicad_cli() -> str:
         raise FileNotFoundError("kicad-cli not found on PATH.")
     return kicad_cli
 
-def export_artifacts(pcb_path: Path, out_dir: Path, name: str) -> None:
+
+def style_hypercard_svg(svg_path: Path, card_cfg: dict) -> None:
+    """Style the exported KiCad SVG with a clean rounded matte-black card and ENEPIG gold artwork."""
+    w = float(card_cfg["width_mm"])
+    h = float(card_cfg["height_mm"])
+    r = float(card_cfg.get("corner_radius_mm", 3.0))
+
+    svg_text = svg_path.read_text(encoding="utf-8")
+
+    # Recolor KiCad copper red to ENEPIG gold (#E5C138)
+    svg_text = re.sub(r"#(?:840000|C83434|c83434|D00000|d00000)", "#E5C138", svg_text)
+
+    # Read the exact viewBox coordinates KiCad generated so the rounded card aligns 1:1
+    vb_match = re.search(r'viewBox="([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)"', svg_text)
+    if vb_match:
+        vx, vy, vw, vh = map(float, vb_match.groups())
+        vr = r * (vw / w)
+    else:
+        vx, vy, vw, vh, vr = 0.0, 0.0, w, h, r
+
+    # Clip the entire SVG to the rounded rectangle and place a matte-black card fill at the back
+    defs_and_bg = (
+        f'\n  <defs><clipPath id="card-clip">'
+        f'<rect x="{vx:.4f}" y="{vy:.4f}" width="{vw:.4f}" height="{vh:.4f}" rx="{vr:.4f}" ry="{vr:.4f}" />'
+        f'</clipPath></defs>'
+        f'\n  <g clip-path="url(#card-clip)">'
+        f'\n  <rect x="{vx:.4f}" y="{vy:.4f}" width="{vw:.4f}" height="{vh:.4f}" rx="{vr:.4f}" ry="{vr:.4f}" fill="#1A1A1A" />'
+    )
+    svg_text = re.sub(r"(<svg[^>]*>)", r"\1" + defs_and_bg, svg_text, count=1)
+    svg_text = svg_text.replace("</svg>", "  </g>\n</svg>")
+    svg_path.write_text(svg_text, encoding="utf-8")
+
+
+def export_artifacts(pcb_path: Path, out_dir: Path, name: str, card_cfg: dict) -> None:
     """Export Gerbers (hypercard.* + hypercard.zip), hypercard.svg, and hypercard.png."""
     kicad_cli = find_kicad_cli()
     gerber_dir = out_dir / "gerbers"
@@ -301,7 +346,7 @@ def export_artifacts(pcb_path: Path, out_dir: Path, name: str) -> None:
         for f in sorted(gerber_dir.iterdir()):
             zf.write(f, arcname=f.name)
 
-    # 4. Export vector 2D layout as hypercard.svg
+    # 4. Export clean vector 2D layout as hypercard.svg (no drawing sheet or magenta mask)
     svg_path = out_dir / f"{name}.svg"
     subprocess.run(
         [
@@ -312,13 +357,15 @@ def export_artifacts(pcb_path: Path, out_dir: Path, name: str) -> None:
             "--output",
             str(svg_path),
             "--layers",
-            "F.Cu,F.Mask,F.SilkS,Edge.Cuts",
+            "F.Cu,F.SilkS",
+            "--exclude-drawing-sheet",
             "--page-size-mode",
             "2",
             str(pcb_path),
         ],
         check=True,
     )
+    style_hypercard_svg(svg_path, card_cfg)
 
     # 5. Export 3D raytraced render as hypercard.png
     png_path = out_dir / f"{name}.png"
@@ -348,11 +395,12 @@ def export_artifacts(pcb_path: Path, out_dir: Path, name: str) -> None:
         check=True,
     )
 
-    print(f"\nDone! Generated:")
+    print("\nDone! Generated:")
     print(f"  - {pcb_path}")
     print(f"  - {svg_path}")
     print(f"  - {png_path}")
     print(f"  - {zip_path} (plus {gerber_dir}/)")
+
 
 def main() -> None:
     yaml_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("hypercard.yaml")
@@ -393,7 +441,8 @@ def main() -> None:
 
     pcbnew.SaveBoard(str(pcb_path), board)
     inject_kicad9_stackup(pcb_path, card_cfg)
-    export_artifacts(pcb_path, out_dir, name)
+    export_artifacts(pcb_path, out_dir, name, card_cfg)
+
 
 if __name__ == "__main__":
     main()

@@ -2417,7 +2417,7 @@
 		)
 		(fill yes)
 		(layer "F.Cu")
-		(uuid "ad979767-e1d7-4d4b-99e3-93d93ab98ff0")
+		(uuid "e87dbe01-29b7-45d0-96be-4bc1f520f215")
 	)
 	(gr_poly
 		(pts
@@ -2429,7 +2429,7 @@
 		)
 		(fill yes)
 		(layer "F.Mask")
-		(uuid "23f39acd-4c4a-45c3-aeff-a8caf4ae3b87")
+		(uuid "dd3447a2-f173-4dda-a688-1887d712ac9e")
 	)
 	(gr_arc
 		(start 3 50.8)
@@ -2440,49 +2440,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "1f7874bd-064c-42d1-9f29-0c027e2e06cc")
-	)
-	(gr_line
-		(start 0 47.8)
-		(end 0 3)
-		(stroke
-			(width 0.15)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "2205fbf1-a80b-48a2-a7a5-20bbbb42a396")
-	)
-	(gr_arc
-		(start 88.9 47.8)
-		(mid 88.02132 49.92132)
-		(end 85.9 50.8)
-		(stroke
-			(width 0.15)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "4a40c96f-c465-4d81-9a25-e9de2143657e")
-	)
-	(gr_line
-		(start 88.9 3)
-		(end 88.9 47.8)
-		(stroke
-			(width 0.15)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "6efa13ba-8d04-402c-afcf-48490058e55f")
-	)
-	(gr_arc
-		(start 0 3)
-		(mid 0.87868 0.87868)
-		(end 3 0)
-		(stroke
-			(width 0.15)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "6fa949d1-d5b0-4d57-a7a0-e462e6db5f86")
+		(uuid "4cb70e9f-2a08-4355-ae94-b44d4a61dc8d")
 	)
 	(gr_line
 		(start 3 0)
@@ -2492,17 +2450,17 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "733921f1-bd54-4167-89d6-048ce573b752")
+		(uuid "6bdb9d68-6530-472e-abaa-a2f5643c7e4b")
 	)
 	(gr_line
-		(start 85.9 50.8)
-		(end 3 50.8)
+		(start 88.9 3)
+		(end 88.9 47.8)
 		(stroke
 			(width 0.15)
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a48349ff-7743-4624-9070-fb8416765cbe")
+		(uuid "756f18e2-41b9-40d7-80cf-1330222f0571")
 	)
 	(gr_arc
 		(start 85.9 0)
@@ -2513,12 +2471,54 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a5fdbe9d-5801-46de-b5a6-f3eea16f0d25")
+		(uuid "8345d688-64e0-4a01-83fe-3509e8728918")
+	)
+	(gr_line
+		(start 85.9 50.8)
+		(end 3 50.8)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "a23a6779-b1b8-4935-b913-19f897543a70")
+	)
+	(gr_line
+		(start 0 47.8)
+		(end 0 3)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "b82e1ff8-eb2b-48a1-9544-f126be3e5ecd")
+	)
+	(gr_arc
+		(start 0 3)
+		(mid 0.87868 0.87868)
+		(end 3 0)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "c7899f66-11e2-4b1d-983e-bf455d477d31")
+	)
+	(gr_arc
+		(start 88.9 47.8)
+		(mid 88.02132 49.92132)
+		(end 85.9 50.8)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "f97a57a7-7bf2-49c0-adaf-48dda28ff990")
 	)
 	(gr_text "HYPERCARD"
 		(at 25 5.076499 0)
 		(layer "F.Cu")
-		(uuid "2f2afdb1-0c20-4a81-b018-931198072a47")
+		(uuid "0ea30f3b-deab-4828-a75d-3fa7474d5ec1")
 		(effects
 			(font
 				(size 2.89 2.89)
@@ -2529,7 +2529,7 @@
 	(gr_text "CIRCUIT BOARD HYPERTEXT"
 		(at 65 40 0)
 		(layer "F.Cu")
-		(uuid "a92a44b8-5f0e-4ed0-bf51-1551041b78ed")
+		(uuid "a3562d7b-c33a-4cc6-ab62-a825255ed253")
 		(effects
 			(font
 				(size 1.8 1.8)
@@ -2540,7 +2540,7 @@
 	(gr_text "CIRCUIT BOARD HYPERTEXT"
 		(at 65 40 0)
 		(layer "F.Mask")
-		(uuid "7a53ffb7-3320-4572-b960-f5eae73dccf6")
+		(uuid "0abd6ba3-bee2-4cc1-9b57-24e99cec038f")
 		(effects
 			(font
 				(size 1.8 1.8)
@@ -2551,7 +2551,7 @@
 	(gr_text "HYPERCARD"
 		(at 25 5.076499 0)
 		(layer "F.Mask")
-		(uuid "84afa1fc-0d66-4418-9d1d-e89354ade0ea")
+		(uuid "78308ff3-1e29-4f1d-bc61-d497bda36539")
 		(effects
 			(font
 				(size 2.89 2.89)
