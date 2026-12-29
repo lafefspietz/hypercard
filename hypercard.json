@@ -1,0 +1,7 @@
+{
+  "@context": { "@vocab": "https://schema.org/" },
+  "json":"https://raw.githubusercontent.com/lafefspietz/hypercard/refs/heads/main/hypercard.json",
+  "doi": "10.5281/zenodo.25771122",
+  "doi_url":"https://doi.org/10.5281/zenodo.25771122",
+  "repository_url":"https://github.com/lafefspietz/hypercard"
+}
