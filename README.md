@@ -1,5 +1,5 @@
 # [hypercard](https://github.com/lafefspietz/hypercard/)
-# [doi:10.5281/zenodo.25771122](https://doi.org/10.5281/zenodo.25771122)
+# [doi:10.5281/zenodo.25771121](https://doi.org/10.5281/zenodo.25771121)
 
 ![hypercard.png](hypercard.png)
 
