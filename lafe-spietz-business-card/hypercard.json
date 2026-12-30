@@ -1,0 +1,11 @@
+{
+  "@context": { "@vocab": "https://schema.org/" },
+  "json":"https://raw.githubusercontent.com/lafefspietz/hypercard/refs/heads/main/hypercard.json",
+  "yaml":"https://raw.githubusercontent.com/lafefspietz/hypercard/refs/heads/main/hypercard.yaml",  
+  "py":"https://raw.githubusercontent.com/lafefspietz/hypercard/refs/heads/main/hypercard.py",
+  "php":"https://raw.githubusercontent.com/lafefspietz/hypercard/refs/heads/main/hypercard.php",
+  "doi": "10.5281/zenodo.25771121",
+  "doi_url":"https://doi.org/10.5281/zenodo.25771121",
+  "repository_url":"https://github.com/lafefspietz/hypercard",
+  "files":["hypercard.php","hypercard.json","hypercard.yaml","hypercard.py","index.html","README.md","editor.html","list-files.php","load-file.php","save-file.php","php.js"]
+}

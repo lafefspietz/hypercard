@@ -15,3 +15,18 @@ Software-generated printed circuit boards the size and shape of a business card 
 - [hypercard.kicad_pcb](hypercard.kicad_pcb)
 - [hypercard.kicad_pro](hypercard.kicad_pro)
 - [hypercard.kicad_prl](hypercard.kicad_prl)
+
+## Run
+
+From Miniforge prompt:
+
+```
+python hypercard.py
+```
+
+## Setup
+
+
+```bash
+"C:\Program Files\KiCad\9.0\bin\python.exe" -m pip install segno pyyaml svgpathtools
+python hypercard.py

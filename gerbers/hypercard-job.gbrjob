@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "9.0.7"
     },
-    "CreationDate": "2026-12-29T16:18:16-07:00"
+    "CreationDate": "2026-12-29T18:19:21-07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -69,7 +69,6 @@
   "MaterialStackup": [
     {
       "Type": "Legend",
-      "Color": "White",
       "Name": "Top Silk Screen"
     },
     {
@@ -78,31 +77,24 @@
     },
     {
       "Type": "SolderMask",
-      "Color": "R20G20B20",
-      "Thickness": 0.01,
       "Name": "Top Solder Mask"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
       "Name": "F.Cu"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.73,
       "Material": "FR4",
       "Name": "F.Cu/B.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to B.Cu)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
       "Name": "B.Cu"
     },
     {
       "Type": "SolderMask",
-      "Color": "R20G20B20",
-      "Thickness": 0.01,
       "Name": "Bottom Solder Mask"
     },
     {
@@ -111,7 +103,6 @@
     },
     {
       "Type": "Legend",
-      "Color": "White",
       "Name": "Bottom Silk Screen"
     }
   ]
